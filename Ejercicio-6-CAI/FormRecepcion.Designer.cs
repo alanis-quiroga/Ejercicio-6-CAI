@@ -30,21 +30,25 @@
         {
             ListViewItem listViewItem1 = new ListViewItem(new string[] { "", "30/05/26", "15.30hs" }, -1);
             ListViewItem listViewItem2 = new ListViewItem(new string[] { "", "1/06/26", "12.00hs" }, -1);
+            ListViewItem listViewItem3 = new ListViewItem("");
             label1 = new Label();
             groupBox1 = new GroupBox();
-            label2 = new Label();
-            textBox1 = new TextBox();
-            button1 = new Button();
             label3 = new Label();
+            button1 = new Button();
+            textBox1 = new TextBox();
+            label2 = new Label();
             groupBox2 = new GroupBox();
-            button2 = new Button();
-            label5 = new Label();
-            comboBox1 = new ComboBox();
             comboBox2 = new ComboBox();
             label6 = new Label();
+            comboBox1 = new ComboBox();
             listView1 = new ListView();
+            button2 = new Button();
+            label5 = new Label();
             button3 = new Button();
             button4 = new Button();
+            columnHeader1 = new ColumnHeader();
+            columnHeader2 = new ColumnHeader();
+            columnHeader3 = new ColumnHeader();
             groupBox1.SuspendLayout();
             groupBox2.SuspendLayout();
             SuspendLayout();
@@ -74,21 +78,15 @@
             groupBox1.Text = "Buscar paciente";
             groupBox1.Enter += groupBox1_Enter;
             // 
-            // label2
+            // label3
             // 
-            label2.AutoSize = true;
-            label2.Location = new Point(26, 49);
-            label2.Name = "label2";
-            label2.Size = new Size(47, 25);
-            label2.TabIndex = 2;
-            label2.Text = "DNI:";
-            // 
-            // textBox1
-            // 
-            textBox1.Location = new Point(79, 46);
-            textBox1.Name = "textBox1";
-            textBox1.Size = new Size(263, 31);
-            textBox1.TabIndex = 2;
+            label3.AutoSize = true;
+            label3.Location = new Point(26, 104);
+            label3.Name = "label3";
+            label3.Size = new Size(262, 25);
+            label3.TabIndex = 4;
+            label3.Text = "Paciente encontrado: Juan Pérez";
+            label3.Click += label3_Click;
             // 
             // button1
             // 
@@ -99,15 +97,21 @@
             button1.Text = "Buscar";
             button1.UseVisualStyleBackColor = true;
             // 
-            // label3
+            // textBox1
             // 
-            label3.AutoSize = true;
-            label3.Location = new Point(26, 104);
-            label3.Name = "label3";
-            label3.Size = new Size(262, 25);
-            label3.TabIndex = 4;
-            label3.Text = "Paciente encontrado: Juan Pérez";
-            label3.Click += label3_Click;
+            textBox1.Location = new Point(79, 46);
+            textBox1.Name = "textBox1";
+            textBox1.Size = new Size(263, 31);
+            textBox1.TabIndex = 2;
+            // 
+            // label2
+            // 
+            label2.AutoSize = true;
+            label2.Location = new Point(26, 49);
+            label2.Name = "label2";
+            label2.Size = new Size(47, 25);
+            label2.TabIndex = 2;
+            label2.Text = "DNI:";
             // 
             // groupBox2
             // 
@@ -123,6 +127,44 @@
             groupBox2.TabIndex = 5;
             groupBox2.TabStop = false;
             groupBox2.Text = "Asignar Turno";
+            // 
+            // comboBox2
+            // 
+            comboBox2.FormattingEnabled = true;
+            comboBox2.Location = new Point(475, 46);
+            comboBox2.Name = "comboBox2";
+            comboBox2.Size = new Size(232, 33);
+            comboBox2.TabIndex = 7;
+            // 
+            // label6
+            // 
+            label6.AutoSize = true;
+            label6.Location = new Point(356, 49);
+            label6.Name = "label6";
+            label6.Size = new Size(104, 25);
+            label6.TabIndex = 6;
+            label6.Text = "Profesional:";
+            // 
+            // comboBox1
+            // 
+            comboBox1.FormattingEnabled = true;
+            comboBox1.Location = new Point(145, 46);
+            comboBox1.Name = "comboBox1";
+            comboBox1.Size = new Size(182, 33);
+            comboBox1.TabIndex = 5;
+            // 
+            // listView1
+            // 
+            listView1.Columns.AddRange(new ColumnHeader[] { columnHeader1, columnHeader2, columnHeader3 });
+            listView1.Items.AddRange(new ListViewItem[] { listViewItem1, listViewItem2, listViewItem3 });
+            listView1.LabelEdit = true;
+            listView1.Location = new Point(26, 162);
+            listView1.Name = "listView1";
+            listView1.Size = new Size(666, 114);
+            listView1.TabIndex = 4;
+            listView1.UseCompatibleStateImageBehavior = false;
+            listView1.View = View.Details;
+            listView1.SelectedIndexChanged += listView1_SelectedIndexChanged;
             // 
             // button2
             // 
@@ -142,42 +184,6 @@
             label5.TabIndex = 2;
             label5.Text = "Especialidad:";
             // 
-            // comboBox1
-            // 
-            comboBox1.FormattingEnabled = true;
-            comboBox1.Location = new Point(145, 46);
-            comboBox1.Name = "comboBox1";
-            comboBox1.Size = new Size(182, 33);
-            comboBox1.TabIndex = 5;
-            // 
-            // comboBox2
-            // 
-            comboBox2.FormattingEnabled = true;
-            comboBox2.Location = new Point(475, 46);
-            comboBox2.Name = "comboBox2";
-            comboBox2.Size = new Size(232, 33);
-            comboBox2.TabIndex = 7;
-            // 
-            // label6
-            // 
-            label6.AutoSize = true;
-            label6.Location = new Point(356, 49);
-            label6.Name = "label6";
-            label6.Size = new Size(104, 25);
-            label6.TabIndex = 6;
-            label6.Text = "Profesional:";
-            // 
-            // listView1
-            // 
-            listView1.Items.AddRange(new ListViewItem[] { listViewItem1, listViewItem2 });
-            listView1.LabelEdit = true;
-            listView1.Location = new Point(26, 162);
-            listView1.Name = "listView1";
-            listView1.Size = new Size(666, 114);
-            listView1.TabIndex = 4;
-            listView1.UseCompatibleStateImageBehavior = false;
-            listView1.SelectedIndexChanged += listView1_SelectedIndexChanged;
-            // 
             // button3
             // 
             button3.Location = new Point(531, 633);
@@ -195,6 +201,16 @@
             button4.TabIndex = 9;
             button4.Text = "Cancelar";
             button4.UseVisualStyleBackColor = true;
+            // 
+            // columnHeader2
+            // 
+            columnHeader2.Text = "Fecha";
+            columnHeader2.Width = 100;
+            // 
+            // columnHeader3
+            // 
+            columnHeader3.Text = "Hora";
+            columnHeader3.Width = 80;
             // 
             // FormRecepcion
             // 
@@ -234,5 +250,8 @@
         private ListView listView1;
         private Button button3;
         private Button button4;
+        private ColumnHeader columnHeader1;
+        private ColumnHeader columnHeader2;
+        private ColumnHeader columnHeader3;
     }
 }

@@ -41,15 +41,16 @@
             textBox4 = new TextBox();
             label6 = new Label();
             groupBox2 = new GroupBox();
+            textBox6 = new TextBox();
+            label9 = new Label();
+            listView1 = new ListView();
             label7 = new Label();
             button2 = new Button();
             textBox5 = new TextBox();
             label8 = new Label();
-            listView1 = new ListView();
-            textBox6 = new TextBox();
-            label9 = new Label();
             button3 = new Button();
             button4 = new Button();
+            label10 = new Label();
             groupBox1.SuspendLayout();
             groupBox2.SuspendLayout();
             SuspendLayout();
@@ -127,7 +128,6 @@
             label4.Size = new Size(172, 25);
             label4.TabIndex = 6;
             label4.Text = "Motivo de Consulta:";
-            label4.Click += this.label4_Click;
             // 
             // textBox3
             // 
@@ -145,7 +145,6 @@
             label5.Size = new Size(111, 25);
             label5.TabIndex = 8;
             label5.Text = "Diagnóstico:";
-            label5.Click += this.label5_Click;
             // 
             // textBox4
             // 
@@ -178,6 +177,32 @@
             groupBox2.TabIndex = 11;
             groupBox2.TabStop = false;
             groupBox2.Text = "Indicar Medicación";
+            // 
+            // textBox6
+            // 
+            textBox6.Location = new Point(187, 281);
+            textBox6.Name = "textBox6";
+            textBox6.Size = new Size(504, 31);
+            textBox6.TabIndex = 12;
+            // 
+            // label9
+            // 
+            label9.AutoSize = true;
+            label9.Location = new Point(26, 284);
+            label9.Name = "label9";
+            label9.Size = new Size(113, 25);
+            label9.TabIndex = 13;
+            label9.Text = "Indicaciones:";
+            label9.Click += label9_Click;
+            // 
+            // listView1
+            // 
+            listView1.Location = new Point(258, 115);
+            listView1.Name = "listView1";
+            listView1.Size = new Size(433, 146);
+            listView1.TabIndex = 12;
+            listView1.UseCompatibleStateImageBehavior = false;
+            listView1.View = View.Details;
             // 
             // label7
             // 
@@ -213,31 +238,6 @@
             label8.TabIndex = 2;
             label8.Text = "Nombre:";
             // 
-            // listView1
-            // 
-            listView1.Location = new Point(258, 115);
-            listView1.Name = "listView1";
-            listView1.Size = new Size(433, 146);
-            listView1.TabIndex = 12;
-            listView1.UseCompatibleStateImageBehavior = false;
-            // 
-            // textBox6
-            // 
-            textBox6.Location = new Point(187, 281);
-            textBox6.Name = "textBox6";
-            textBox6.Size = new Size(504, 31);
-            textBox6.TabIndex = 12;
-            // 
-            // label9
-            // 
-            label9.AutoSize = true;
-            label9.Location = new Point(26, 284);
-            label9.Name = "label9";
-            label9.Size = new Size(113, 25);
-            label9.TabIndex = 13;
-            label9.Text = "Indicaciones:";
-            label9.Click += label9_Click;
-            // 
             // button3
             // 
             button3.Location = new Point(489, 835);
@@ -256,11 +256,21 @@
             button4.Text = "Cancelar";
             button4.UseVisualStyleBackColor = true;
             // 
+            // label10
+            // 
+            label10.AutoSize = true;
+            label10.Location = new Point(42, 249);
+            label10.Name = "label10";
+            label10.Size = new Size(140, 25);
+            label10.TabIndex = 5;
+            label10.Text = "Fecha: 22/03/25";
+            // 
             // FormMedico
             // 
             AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 881);
+            Controls.Add(label10);
             Controls.Add(button4);
             Controls.Add(button3);
             Controls.Add(groupBox2);
@@ -306,5 +316,6 @@
         private Label label9;
         private Button button3;
         private Button button4;
+        private Label label10;
     }
 }
